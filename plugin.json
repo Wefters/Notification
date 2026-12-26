@@ -1,0 +1,59 @@
+{
+  "name": "notifications",
+  "manifestVersion": 6,
+  "wefter": ">=1.1.0-0 <2",
+  "platforms": ["android", "ios"],
+  "permissions": {
+    "android": ["android.permission.POST_NOTIFICATIONS", "android.permission.RECEIVE_BOOT_COMPLETED"],
+    "ios": {}
+  },
+  "android": {
+    "manifestEntries": [
+      {
+        "type": "receiver",
+        "name": ".NotificationsReceiver",
+        "exported": false,
+        "intentFilters": [
+          { "action": "android.intent.action.BOOT_COMPLETED" },
+          { "action": "android.intent.action.MY_PACKAGE_REPLACED" },
+          { "action": "android.intent.action.TIME_SET" },
+          { "action": "android.intent.action.TIMEZONE_CHANGED" },
+          { "action": "android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" }
+        ]
+      }
+    ]
+  },
+  "ios": {
+    "infoPlist": {
+      "UIBackgroundModes": ["processing"]
+    },
+    "backgroundTasks": ["dev.wefter.notifications.refill"]
+  },
+  "methods": [
+    "checkPermissions",
+    "requestPermissions",
+    "openSettings",
+    "createChannel",
+    "deleteChannel",
+    "setActions",
+    "show",
+    "schedule",
+    "getScheduled",
+    "cancel",
+    "getShown",
+    "dismiss",
+    "setBadge"
+  ],
+  "backgroundMethods": [
+    "checkPermissions",
+    "show",
+    "schedule",
+    "getScheduled",
+    "cancel",
+    "getShown",
+    "dismiss",
+    "setBadge"
+  ],
+  "hooks": [],
+  "events": ["notifications:tap", "notifications:action", "notifications:received"]
+}
