@@ -8,6 +8,7 @@
     "ios": {}
   },
   "android": {
+    "usesNotificationIcon": true,
     "manifestEntries": [
       {
         "type": "receiver",
@@ -53,6 +54,16 @@
     "getShown",
     "dismiss",
     "setBadge"
+  ],
+  "doctor": [
+    {
+      "type": "configAsset",
+      "path": "notifications.icon",
+      "label": "Notification icon",
+      "rule": "transparentImage",
+      "missingWarning": "none, so Android shows a bell; set \"notifications.icon\" to a PNG or SVG of your icon's shape on a transparent background",
+      "fix": "use a PNG or SVG of your icon's shape on a transparent background"
+    }
   ],
   "hooks": [],
   "events": ["notifications:tap", "notifications:action", "notifications:received"]
